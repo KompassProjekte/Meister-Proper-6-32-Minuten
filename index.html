@@ -4,315 +4,130 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#18202a">
-  <meta name="description" content="Fallakte 38 aus Walburg: Der Meister ist weg! Die Tonaufnahme direkt im Browser anhören.">
-  <title>Fallakte 38 – Der Meister ist weg!</title>
+  <meta name="description" content="Fall 38 aus Walburg – Meister Proper. Die digitale Karte mit direkt abspielbarer Tonaufnahme.">
+  <title>Fall 38 – Der Meister ist weg!</title>
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #202630;
-      --muted: #606975;
-      --paper: #f2ead7;
-      --paper-light: #fbf7ed;
-      --red: #a92328;
-      --red-dark: #771b20;
-      --yellow: #e7bd45;
-      --navy: #172f4a;
-      --line: #c9bea7;
-    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
+      padding: clamp(8px, 2vw, 24px);
       display: grid;
       place-items: center;
-      padding: clamp(14px, 3vw, 36px);
       background:
-        radial-gradient(ellipse at 18% 12%, rgba(216, 184, 107, .14), transparent 34rem),
-        repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 2px, transparent 2px 8px),
+        radial-gradient(ellipse at 18% 12%, rgba(216,184,107,.13), transparent 34rem),
         linear-gradient(145deg, #111821, #26313c 58%, #101820);
       font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-    }
-    main {
-      width: min(100%, 700px);
-      position: relative;
-      overflow: hidden;
-      background: var(--paper);
-      border: 1px solid rgba(255,255,255,.22);
-      outline: 5px solid rgba(231,189,69,.9);
-      border-radius: 12px;
-      box-shadow: 0 24px 70px rgba(0,0,0,.48), 0 3px 0 rgba(0,0,0,.3);
-    }
-    .hazard {
-      height: 12px;
-      background: repeating-linear-gradient(135deg, #252a30 0 13px, #e6bc42 13px 26px);
-      border-bottom: 1px solid rgba(0,0,0,.25);
-    }
-    .masthead {
-      position: relative;
-      padding: 25px clamp(20px, 5vw, 42px) 25px;
       color: #fffaf0;
-      background:
-        linear-gradient(110deg, rgba(16,28,42,.96), rgba(31,53,72,.96)),
-        repeating-linear-gradient(0deg, transparent 0 5px, rgba(255,255,255,.04) 5px 6px);
-      border-bottom: 5px solid var(--yellow);
     }
-    .agency {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 17px;
-      color: #e7d8b8;
-      font-size: .73rem;
-      font-weight: 850;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    .agency span:last-child {
-      color: #fff;
-      border: 1px solid rgba(255,255,255,.42);
-      padding: 5px 9px;
-      border-radius: 3px;
-      letter-spacing: .12em;
-    }
-    h1 {
-      margin: 0;
-      max-width: 82%;
-      color: #fff;
-      font-size: clamp(2.25rem, 8vw, 4.1rem);
-      line-height: .96;
-      letter-spacing: -.055em;
-      font-weight: 950;
-      text-transform: uppercase;
-      text-shadow: 2px 3px 0 rgba(0,0,0,.3);
-    }
-    .subtitle {
-      margin: 11px 0 0;
-      color: #ffd85b;
-      font-size: clamp(1.05rem, 3.8vw, 1.45rem);
-      font-weight: 850;
-      letter-spacing: .015em;
-    }
-    .stamp {
-      position: absolute;
-      right: clamp(18px, 5vw, 40px);
-      top: 50%;
-      transform: translateY(-35%) rotate(9deg);
-      width: 112px;
-      height: 112px;
-      display: grid;
-      place-content: center;
-      border: 4px double #e35b4f;
-      border-radius: 50%;
-      color: #f07867;
-      text-align: center;
-      font-size: .82rem;
-      line-height: 1.12;
-      font-weight: 950;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      text-shadow: 0 1px rgba(0,0,0,.2);
-      opacity: .94;
-    }
-    .stamp strong { display: block; font-size: 1.35rem; }
-    .content {
-      padding: clamp(20px, 5vw, 38px);
-      background:
-        radial-gradient(circle at 20% 20%, rgba(130,100,50,.045) 0 1px, transparent 1.5px),
-        linear-gradient(180deg, #f8f1e2, #eee4ce);
-      background-size: 7px 7px, auto;
-    }
-    .meta {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin: 0 0 23px;
-    }
-    .meta div {
-      min-width: 0;
-      padding: 10px 11px;
-      background: rgba(255,255,255,.47);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-    }
-    .meta small {
-      display: block;
-      margin-bottom: 4px;
-      color: #786e5e;
-      font-size: .63rem;
-      font-weight: 850;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .meta strong {
-      display: block;
-      color: #253247;
-      font-size: clamp(.78rem, 2.5vw, .96rem);
-      line-height: 1.2;
-      overflow-wrap: anywhere;
-    }
-    .intro {
-      margin: 0 auto 20px;
-      max-width: 39rem;
-      text-align: center;
-      font-size: clamp(.98rem, 2.8vw, 1.08rem);
-      line-height: 1.55;
-      color: #384253;
-    }
-    .evidence {
-      position: relative;
-      padding: clamp(17px, 4vw, 26px);
-      background: var(--paper-light);
-      border: 2px solid #b9ad95;
-      border-radius: 7px;
-      box-shadow: 0 5px 0 rgba(57,48,32,.10), inset 0 0 0 5px rgba(226,215,191,.3);
-    }
-    .evidence::before {
-      content: "";
-      position: absolute;
-      top: -9px;
-      left: 22px;
-      width: 92px;
-      height: 17px;
-      background: rgba(214,190,126,.66);
-      border-left: 1px solid rgba(130,105,55,.2);
-      border-right: 1px solid rgba(130,105,55,.2);
-      transform: rotate(-3deg);
-    }
-    .evidence-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 0 0 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed #b6aa93;
-      color: #596273;
-      font-size: .75rem;
-      font-weight: 900;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .evidence-label b {
-      color: var(--red);
-      border: 1px solid #c97a70;
-      padding: 4px 7px;
-      border-radius: 3px;
-      letter-spacing: .08em;
-    }
-    .track {
-      margin: 0 0 13px;
-      text-align: center;
-      color: #172d48;
-      font-size: clamp(1.15rem, 4vw, 1.4rem);
-      font-weight: 900;
-    }
-    audio {
+    main { width: min(100%, 1200px); }
+    .poster-wrap { position: relative; width: 100%; line-height: 0; }
+    .poster {
       display: block;
       width: 100%;
-      min-height: 48px;
-      margin: 0 auto;
+      height: auto;
+      border: 2px solid rgba(231,189,69,.9);
+      border-radius: 8px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.48);
     }
-    .hint {
-      margin: 13px 0 0;
+    /* Unsichtbare, aber anklickbare Fläche genau über dem roten SONG-STARTEN-Feld. */
+    .play-hotspot {
+      position: absolute;
+      left: 74.5%;
+      top: 57.1%;
+      width: 20.4%;
+      height: 28.9%;
+      padding: 0;
+      border: 0;
+      border-radius: 5%;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .play-hotspot:focus-visible {
+      outline: 4px solid #fff;
+      outline-offset: 3px;
+    }
+    .status {
+      min-height: 1.5em;
+      margin: 12px 0 0;
       text-align: center;
-      color: #48566b;
-      font-size: .91rem;
-      line-height: 1.45;
+      color: #f5ead1;
+      font-size: .95rem;
     }
-    .hint strong { color: #1d5b3e; }
-    .bottom-note {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      margin: 22px 0 0;
-      color: #6a5a43;
-      font-size: .83rem;
-      font-weight: 700;
+    .fallback {
+      margin: 12px auto 0;
+      max-width: 680px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 8px;
+      background: rgba(0,0,0,.28);
       text-align: center;
     }
-    .bottom-note .dot {
-      width: 8px; height: 8px; flex: 0 0 8px;
-      border-radius: 50%; background: var(--red);
-    }
-    .footer {
-      padding: 15px 20px;
-      background: #dcd0b6;
-      border-top: 1px solid #c4b79e;
-      color: #4a4b4c;
-      text-align: center;
-      font-size: .8rem;
-      font-weight: 700;
-    }
+    .fallback[hidden] { display: none; }
+    audio { display: block; width: 100%; margin-top: 8px; }
     @media (max-width: 520px) {
-      body { padding: 13px; }
-      main { outline-width: 3px; }
-      .masthead { padding-top: 22px; padding-bottom: 22px; }
-      h1 { max-width: 100%; padding-right: 0; }
-      .stamp { position: static; transform: rotate(7deg); width: auto; height: auto; display: inline-block; margin-top: 16px; padding: 5px 10px; border-width: 3px; border-radius: 4px; font-size: .68rem; }
-      .stamp strong { display: inline; font-size: .9rem; margin-left: 4px; }
-      .meta { grid-template-columns: 1fr 1fr; }
-      .meta div:last-child { grid-column: span 2; }
-      .content { padding: 20px 16px; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .evidence { transition: box-shadow .2s ease; }
-      .evidence:hover { box-shadow: 0 7px 0 rgba(57,48,32,.10), inset 0 0 0 5px rgba(226,215,191,.3); }
+      body { padding: 6px; }
+      .poster { border-radius: 5px; }
+      .status { font-size: .82rem; }
     }
   </style>
 </head>
 <body>
-  <main aria-labelledby="page-title">
-    <div class="hazard" aria-hidden="true"></div>
-    <header class="masthead">
-      <div class="agency">
-        <span>Ermittlungsakte · Walburg</span>
-        <span>Aktenzeichen 038</span>
-      </div>
-      <h1 id="page-title">Fall 38</h1>
-      <p class="subtitle">Der Meister ist weg!</p>
-      <div class="stamp" aria-label="Fall 38">
-        <span>Sonderfall</span>
-        <strong>38</strong>
-      </div>
-    </header>
+  <main>
+    <div class="poster-wrap">
+      <img class="poster"
+           src="Meister_Proper_Walburg_Digitale_Karte.png"
+           alt="Fall 38 – Der Meister ist weg! Die Meister-Proper-Geschichte aus Walburg. Unten rechts befindet sich der Knopf SONG STARTEN.">
+      <button class="play-hotspot" id="playHotspot" type="button"
+              aria-label="Song Meister Proper starten"
+              title="Song starten"></button>
+    </div>
 
-    <section class="content">
-      <div class="meta" aria-label="Falldaten">
-        <div><small>Tatort</small><strong>Walburg</strong></div>
-        <div><small>Spur gesichert</small><strong>24.11.2025</strong></div>
-        <div><small>Beweisstück</small><strong>Tonaufnahme · 6:32 Min.</strong></div>
-      </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
 
-      <p class="intro">
-        In dieser Akte steckt eine wichtige Spur: die musikalische Aufzeichnung zum Fall.
-        <strong>Tonaufnahme starten und den Fall noch einmal erleben.</strong>
-      </p>
-
-      <div class="evidence">
-        <div class="evidence-label">
-          <span>Beweisstück A · Audioaufzeichnung</span>
-          <b>Originalton</b>
-        </div>
-        <p class="track">♫ Meister Proper</p>
-        <audio controls preload="metadata" aria-label="Song Meister Proper abspielen">
-          <source src="meister-proper.mp3" type="audio/mpeg">
-          Dein Browser kann die MP3-Wiedergabe leider nicht abspielen.
-        </audio>
-        <p class="hint"><strong>Wiedergabe direkt hier im Browser.</strong><br>Keine Suno-App und kein Suno-Konto erforderlich.</p>
-      </div>
-
-      <p class="bottom-note"><span class="dot" aria-hidden="true"></span>Hinweis für Zeugen: Auf ▶ tippen und zuhören.</p>
-    </section>
-
-    <footer class="footer">
-      Fallakte 038 · Ein Kriminalfall aus Walburg · Humorvolle Dorfgeschichte
-    </footer>
-    <div class="hazard" aria-hidden="true"></div>
+    <div class="fallback" id="fallback" hidden>
+      Die automatische Wiedergabe konnte nicht gestartet werden. Bitte hier auf ▶ tippen:
+      <audio id="song" controls preload="metadata">
+        <source src="meister-proper.mp3" type="audio/mpeg">
+        Dein Browser kann die MP3-Wiedergabe leider nicht abspielen.
+      </audio>
+    </div>
+    <audio id="songHidden" preload="metadata">
+      <source src="meister-proper.mp3" type="audio/mpeg">
+    </audio>
   </main>
+
+  <script>
+    const playButton = document.getElementById('playHotspot');
+    const song = document.getElementById('songHidden');
+    const status = document.getElementById('status');
+    const fallback = document.getElementById('fallback');
+    const fallbackSong = document.getElementById('song');
+
+    playButton.addEventListener('click', async () => {
+      if (song.paused) {
+        try {
+          await song.play();
+          status.textContent = 'Die Tonaufnahme läuft – viel Vergnügen!';
+        } catch (error) {
+          fallback.hidden = false;
+          status.textContent = 'Bitte starte die Tonaufnahme über den Player unter der Karte.';
+        }
+      } else {
+        song.pause();
+        status.textContent = 'Tonaufnahme pausiert.';
+      }
+    });
+
+    song.addEventListener('ended', () => {
+      status.textContent = 'Die Tonaufnahme ist beendet.';
+    });
+
+    fallbackSong.addEventListener('play', () => {
+      status.textContent = 'Die Tonaufnahme läuft – viel Vergnügen!';
+    });
+  </script>
 </body>
 </html>
