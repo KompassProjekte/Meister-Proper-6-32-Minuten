@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14263d">
+  <meta name="description" content="Der Meister-Proper-Song – Fall 38 aus Walburg.">
+  <title>Fall 38 – Der Song</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px 16px;
+      display: grid; place-items: center;
+      color: #fff; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background:
+        linear-gradient(rgba(8,19,33,.82), rgba(8,19,33,.92)),
+        url("Meister_Proper_Walburg_Digitale_Karte.png") center / cover fixed,
+        #14263d;
+    }
+    main {
+      width: min(100%, 760px); text-align: center; padding: clamp(18px, 4vw, 34px);
+      border: 1px solid rgba(255,221,125,.55); border-radius: 22px;
+      background: rgba(15,31,49,.86);
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      backdrop-filter: blur(7px);
+    }
+    .poster {
+      display: block; width: min(100%, 620px); height: auto; margin: 0 auto 22px;
+      border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+    h1 { margin: 8px 0 6px; color: #ffdf73; font-size: clamp(1.6rem, 5vw, 2.4rem); }
+    .subtitle { margin: 0 0 22px; color: #f6e9cc; }
+    .player-shell {
+      margin: 0 auto; max-width: 570px; padding: 18px;
+      border: 1px solid rgba(255,215,95,.65); border-radius: 16px;
+      background: linear-gradient(135deg, rgba(151,31,39,.92), rgba(47,37,48,.96));
+    }
+    audio { display: block; width: 100%; }
+    .note { margin: 14px 0 0; color: #f5ead1; font-size: .92rem; }
+    .back {
+      display: inline-block; margin-top: 24px; padding: 11px 20px;
+      border: 2px solid #ffdc65; border-radius: 999px;
+      color: #ffedb0; font-weight: 750; text-decoration: none;
+    }
+    .back:hover { background: rgba(255,220,101,.12); }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="poster" src="Meister_Proper_Walburg_Digitale_Karte.png"
+         alt="Fall 38 – Der Meister ist weg!">
+    <h1>🎵 Der Meister-Proper-Song</h1>
+    <p class="subtitle">Fall 38 – Der Meister ist weg! · Walburg</p>
+    <div class="player-shell">
+      <audio controls preload="metadata">
+        <source src="meister-proper.mp3" type="audio/mpeg">
+        Dein Browser kann die Audio-Wiedergabe leider nicht darstellen.
+      </audio>
+    </div>
+    <p class="note">Zum Abspielen einfach auf ▶ tippen. Viel Vergnügen!</p>
+    <a class="back" href="index.html">← Zurück zur digitalen Postkarte</a>
+  </main>
+</body>
+</html>
